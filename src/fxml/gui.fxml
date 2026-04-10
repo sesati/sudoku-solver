@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import main.ui.ResizableCanvas?>
+<BorderPane onKeyPressed="#onKeyPressed" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.ui.GUIController">
+   <center>
+      <BorderPane fx:id="canvasBorderPane" BorderPane.alignment="CENTER">
+         <center>
+            <ResizableCanvas fx:id="canvas" focusTraversable="true" height="400.0" onKeyPressed="#onKeyPressed" onMouseClicked="#onCanvasClick" onMouseExited="#onMouseExited" onMouseMoved="#onMouseMoved" width="400.0" />
+         </center>
+      </BorderPane>
+   </center>
+   <right>
+      <StackPane BorderPane.alignment="CENTER">
+         <children>
+            <VBox fx:id="editStageVBox" alignment="CENTER" prefHeight="200.0" prefWidth="200.0" spacing="10.0" visible="false">
+               <children>
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clearAllOnAction" styleClass="btn btn-sm" text="Löschen" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadSampleOnAction" styleClass="btn btn-sm" text="Beispiel laden" />
+                  <Button fx:id="solveButton" focusTraversable="false" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#solveButtonOnAction" styleClass="btn btn-sm btn-primary" text="Lösen" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+            <VBox fx:id="solveStageVBox" alignment="CENTER" prefHeight="200.0" prefWidth="200.0" spacing="10.0" styleClass="btn">
+               <children>
+                  <Button fx:id="nextButton" focusTraversable="false" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#nextButtonOnAction" styleClass="btn btn-sm" text="Nächster Schritt" />
+                  <CheckBox fx:id="showCandidatesCheckBox" focusTraversable="false" mnemonicParsing="false" onAction="#showCandidatesOnAction" text="Kandidaten anzeigen" />
+                  <Button fx:id="solveAllButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#solveAllOnAction" text="Komplett lösen" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#backButtonOnAction" styleClass="btn btn-sm" text="Zurück" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding></VBox>
+         </children>
+      </StackPane>
+   </right>
+   <left>
+      <VBox fx:id="textVBox" alignment="CENTER_LEFT" maxWidth="-Infinity" prefWidth="200.0" spacing="10.0">
+         <children>
+            <Text fx:id="stepTitleText" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="180.0">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Text>
+            <Text fx:id="stepDescriptionText" layoutX="10.0" layoutY="205.0" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="180.0" />
+         </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </VBox>
+   </left>
+</BorderPane>
